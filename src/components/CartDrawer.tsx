@@ -1,3 +1,4 @@
+import { productImageUrl } from "@/lib/product-image";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -54,7 +55,7 @@ export function CartDrawer() {
                   return (
                     <div key={item.key ?? item.variantId} className="flex gap-4">
                       <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-muted">
-                        {img && <img src={img.url} alt={item.product.node.title} className="h-full w-full object-cover" />}
+                        {img && <img src={productImageUrl(img.url)} alt={item.product.node.title} className="h-full w-full object-cover" />}
                       </div>
                       <div className="min-w-0 flex-1">
                         <h4 className="truncate font-medium">{item.product.node.title}</h4>

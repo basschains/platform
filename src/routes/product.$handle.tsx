@@ -1,3 +1,4 @@
+import { productImageUrl } from "@/lib/product-image";
 import { createFileRoute, Link, notFound, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -79,13 +80,13 @@ function ProductPage() {
     <main className="mx-auto grid max-w-6xl gap-12 px-6 py-12 md:grid-cols-2">
       <div>
         <div className="aspect-square overflow-hidden rounded-lg bg-muted">
-          {main && <img src={main.url} alt={main.altText ?? p.title} className="h-full w-full object-cover" />}
+          {main && <img src={productImageUrl(main.url)} alt={main.altText ?? p.title} className="h-full w-full object-cover" />}
         </div>
         {images.length > 1 && (
           <div className="mt-4 grid grid-cols-5 gap-3">
             {images.map((im, i) => (
               <button key={im.url} onClick={() => setImgIdx(i)} className={`aspect-square overflow-hidden rounded-md border-2 ${i === imgIdx ? "border-primary" : "border-transparent"}`}>
-                <img src={im.url} alt={im.altText ?? ""} loading="lazy" className="h-full w-full object-cover" />
+                <img src={productImageUrl(im.url)} alt={im.altText ?? ""} loading="lazy" className="h-full w-full object-cover" />
               </button>
             ))}
           </div>

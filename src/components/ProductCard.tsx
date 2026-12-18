@@ -1,3 +1,4 @@
+import { productImageUrl } from "@/lib/product-image";
 import { Link } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -31,7 +32,7 @@ export function ProductCard({ product, priority = false }: { product: ShopifyPro
         <div className="aspect-square bg-muted">
           {img && (
             <img
-              src={img.url}
+              src={productImageUrl(img.url)}
               alt={img.altText ?? p.title}
               loading={priority ? "eager" : "lazy"}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
